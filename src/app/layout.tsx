@@ -9,7 +9,7 @@ const nunito = Nunito({
 });
 
 export const metadata: Metadata = {
-  title: 'shiftly.',
+  title: 'shiftly. — Personal OJT Hours Tracker',
   description: 'Track your daily internship hours privately on your device.',
 };
 
@@ -20,7 +20,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={nunito.variable}>
-      <body className="min-h-screen bg-slate-50 font-sans text-slate-900 antialiased selection:bg-emerald-100 selection:text-emerald-900">
+      <body className="min-h-screen bg-zinc-50 font-sans text-zinc-950 antialiased selection:bg-orange-500 selection:text-white">
         {children}
       </body>
     </html>
