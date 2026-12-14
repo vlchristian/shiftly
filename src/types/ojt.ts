@@ -15,3 +15,16 @@ export interface UserSetupConfig {
   shift: ShiftSchedule;
   isOnboarded: boolean;
 }
+
+export interface TimeLogEntry {
+  id: string;
+  date: string;           // YYYY-MM-DD
+  morningEnabled: boolean;
+  morningStart: string;
+  morningEnd: string;
+  afternoonEnabled: boolean;
+  afternoonStart: string;
+  afternoonEnd: string;
+  minutesRendered: number;
+  notes?: string;
+}

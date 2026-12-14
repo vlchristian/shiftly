@@ -9,7 +9,7 @@ const nunito = Nunito({
 });
 
 export const metadata: Metadata = {
-  title: 'shiftly. — Personal OJT Hours Tracker',
+  title: 'shiftly',
   description: 'Track your daily internship hours privately on your device.',
 };
 
