@@ -50,7 +50,7 @@ export default function OjtTimerDial({
     <section className="flex h-full flex-col justify-between rounded-[2rem] border border-zinc-800 bg-zinc-950 p-6 text-white shadow-[0_20px_50px_-15px_rgba(0,0,0,0.35)] sm:p-7">
       {/* Top Status Bar */}
       <div className="flex items-center justify-between text-xs font-bold">
-        <span className="flex items-center gap-2 uppercase tracking-widest text-zinc-400">
+        <span className="flex items-center gap-2 tracking-widest text-zinc-400">
           <span className="h-2 w-2 animate-pulse rounded-full bg-orange-500" />
           OJT Countdown
         </span>
@@ -117,7 +117,7 @@ export default function OjtTimerDial({
 
         {/* Center iPhone Timer Readout */}
         <div className="absolute inset-0 flex flex-col items-center justify-center px-8 text-center">
-          <span className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-zinc-400">
+          <span className="text-[11px] font-extrabold tracking-[0.2em] text-zinc-400">
             Remaining
           </span>
 
@@ -148,7 +148,7 @@ export default function OjtTimerDial({
       {/* Bottom Summary Strip */}
       <div className="grid grid-cols-3 divide-x divide-zinc-800 rounded-2xl bg-zinc-900/70 py-3 text-center">
         <div>
-          <p className="text-[10px] font-bold uppercase tracking-wider text-zinc-500">
+          <p className="text-[10px] font-bold tracking-wider text-zinc-500">
             Rendered
           </p>
           <p className="mt-0.5 text-sm font-extrabold tabular-nums text-white">
@@ -156,7 +156,7 @@ export default function OjtTimerDial({
           </p>
         </div>
         <div>
-          <p className="text-[10px] font-bold uppercase tracking-wider text-zinc-500">
+          <p className="text-[10px] font-bold tracking-wider text-zinc-500">
             Remaining
           </p>
           <p className="mt-0.5 text-sm font-extrabold tabular-nums text-orange-400">
@@ -164,7 +164,7 @@ export default function OjtTimerDial({
           </p>
         </div>
         <div>
-          <p className="text-[10px] font-bold uppercase tracking-wider text-zinc-500">
+          <p className="text-[10px] font-bold tracking-wider text-zinc-500">
             Goal
           </p>
           <p className="mt-0.5 text-sm font-extrabold tabular-nums text-zinc-300">

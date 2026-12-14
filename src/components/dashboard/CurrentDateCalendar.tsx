@@ -84,12 +84,12 @@ export default function CurrentDateCalendar({
   const monthDays = Array.from({ length: daysInMonth }, (_, i) => i + 1);
 
   return (
-    <section className="flex h-full flex-col justify-between rounded-[2rem] border border-zinc-200/90 bg-white p-6 shadow-[0_12px_40px_-12px_rgba(0,0,0,0.06)]">
+    <section className="glass-card flex h-full flex-col justify-between rounded-[2rem] p-6">
       <div>
         {/* Current Date Highlight Banner */}
         <div className="mb-4 flex items-center justify-between rounded-2xl bg-zinc-950 px-4 py-3 text-white">
           <div>
-            <p className="text-[10px] font-extrabold uppercase tracking-widest text-orange-400">
+            <p className="text-[10px] font-extrabold tracking-widest text-orange-400">
               Current Date
             </p>
             <p className="mt-0.5 text-sm font-extrabold">
@@ -157,7 +157,7 @@ export default function CurrentDateCalendar({
           {WEEKDAY_LABELS.map((day) => (
             <span
               key={day}
-              className="text-[11px] font-extrabold uppercase text-zinc-400"
+              className="text-[11px] font-extrabold text-zinc-400"
             >
               {day.slice(0, 2)}
             </span>

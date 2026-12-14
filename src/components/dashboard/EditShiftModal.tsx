@@ -1,6 +1,7 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { TimeLogEntry } from '@/types/ojt';
 import {
   calculateShiftMinutes,
@@ -30,6 +31,21 @@ export default function EditShiftModal({
   const [afternoonEnd, setAfternoonEnd] = useState(entry.afternoonEnd);
   const [notes, setNotes] = useState(entry.notes ?? '');
 
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [onClose]);
+
   const updatedMinutes = calculateShiftMinutes({
     morningEnabled,
     morningStart,
@@ -57,30 +73,40 @@ export default function EditShiftModal({
     });
   };
 
-  return (
+  if (typeof document === 'undefined') return null;
+
+  return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/60 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/60 p-4 backdrop-blur-sm"
       onClick={onClose}
     >
       <form
         onSubmit={handleSubmit}
         onClick={(e) => e.stopPropagation()}
-        className="animate-step-in w-full max-w-md rounded-[2rem] border border-zinc-200 bg-white p-6 shadow-2xl sm:p-7"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="edit-shift-title"
+        className="animate-step-in w-full max-w-md rounded-[2rem] border border-white/80 bg-white/95 p-6 shadow-2xl backdrop-blur-xl sm:p-7"
       >
-        <div className="mb-4 flex items-center justify-between">
+        {/* Header */}
+        <div className="mb-6 flex items-center justify-between">
           <div>
             <p className="text-[11px] font-extrabold uppercase tracking-widest text-orange-500">
               Modify Entry
             </p>
-            <h3 className="text-lg font-extrabold text-zinc-950">
+            <h3
+              id="edit-shift-title"
+              className="text-lg font-extrabold text-zinc-950"
+            >
               Edit Logged Shift
             </h3>
           </div>
+
           <button
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="rounded-full bg-zinc-100 p-2 text-zinc-500 transition hover:bg-zinc-200 hover:text-zinc-950"
+            className="rounded-full bg-zinc-100 p-2 text-zinc-500 transition hover:bg-zinc-200 hover:text-zinc-950 active:scale-95"
           >
             <svg
               className="h-4 w-4"
@@ -98,9 +124,10 @@ export default function EditShiftModal({
           </button>
         </div>
 
-        <div className="divide-y divide-zinc-200/80 overflow-hidden rounded-2xl border border-zinc-200/80 bg-zinc-50/70">
+        {/* Borderless Spaced Form Controls */}
+        <div className="space-y-5">
           {/* Date */}
-          <div className="flex items-center justify-between px-4 py-3">
+          <div className="flex items-center justify-between gap-4">
             <label
               htmlFor="editShiftDate"
               className="text-sm font-bold text-zinc-800"
@@ -113,23 +140,27 @@ export default function EditShiftModal({
               required
               value={date}
               onChange={(e) => setDate(e.target.value)}
-              className="rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-xs font-bold tabular-nums text-zinc-900 outline-none focus:border-orange-500"
+              className="rounded-xl border border-zinc-200/80 bg-zinc-50/80 px-3.5 py-2 text-xs font-bold tabular-nums text-zinc-900 outline-none transition focus:border-orange-500 focus:bg-white"
             />
           </div>
 
-          {/* Morning */}
-          <div className="px-4 py-3.5">
+          {/* Morning Shift */}
+          <div>
             <div className="flex items-center justify-between">
-              <span className="text-sm font-bold text-zinc-900">
-                Morning Shift
-              </span>
+              <div>
+                <p className="text-sm font-bold text-zinc-900">Morning Shift</p>
+                <p className="text-xs font-medium text-zinc-400">
+                  AM clock-in & clock-out
+                </p>
+              </div>
+
               <button
                 type="button"
                 role="switch"
                 aria-checked={morningEnabled}
                 onClick={() => setMorningEnabled(!morningEnabled)}
                 className={`relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ${
-                  morningEnabled ? 'bg-orange-500' : 'bg-zinc-300'
+                  morningEnabled ? 'bg-orange-500' : 'bg-zinc-300/80'
                 }`}
               >
                 <span
@@ -141,37 +172,43 @@ export default function EditShiftModal({
             </div>
 
             {morningEnabled && (
-              <div className="mt-3 flex items-center gap-2">
+              <div className="mt-2.5 flex items-center gap-2.5">
                 <input
                   type="time"
                   value={morningStart}
                   onChange={(e) => setMorningStart(e.target.value)}
-                  className="w-full rounded-xl border border-zinc-200 bg-white px-3 py-2 text-center text-sm font-bold tabular-nums text-zinc-900 outline-none focus:border-orange-500"
+                  className="w-full rounded-xl border border-zinc-200/80 bg-zinc-50/80 px-3 py-2 text-center text-sm font-bold tabular-nums text-zinc-900 outline-none transition focus:border-orange-500 focus:bg-white"
                 />
                 <span className="text-xs font-bold text-zinc-400">to</span>
                 <input
                   type="time"
                   value={morningEnd}
                   onChange={(e) => setMorningEnd(e.target.value)}
-                  className="w-full rounded-xl border border-zinc-200 bg-white px-3 py-2 text-center text-sm font-bold tabular-nums text-zinc-900 outline-none focus:border-orange-500"
+                  className="w-full rounded-xl border border-zinc-200/80 bg-zinc-50/80 px-3 py-2 text-center text-sm font-bold tabular-nums text-zinc-900 outline-none transition focus:border-orange-500 focus:bg-white"
                 />
               </div>
             )}
           </div>
 
-          {/* Afternoon */}
-          <div className="px-4 py-3.5">
+          {/* Afternoon Shift */}
+          <div>
             <div className="flex items-center justify-between">
-              <span className="text-sm font-bold text-zinc-900">
-                Afternoon Shift
-              </span>
+              <div>
+                <p className="text-sm font-bold text-zinc-900">
+                  Afternoon Shift
+                </p>
+                <p className="text-xs font-medium text-zinc-400">
+                  PM clock-in & clock-out
+                </p>
+              </div>
+
               <button
                 type="button"
                 role="switch"
                 aria-checked={afternoonEnabled}
                 onClick={() => setAfternoonEnabled(!afternoonEnabled)}
                 className={`relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ${
-                  afternoonEnabled ? 'bg-orange-500' : 'bg-zinc-300'
+                  afternoonEnabled ? 'bg-orange-500' : 'bg-zinc-300/80'
                 }`}
               >
                 <span
@@ -183,37 +220,45 @@ export default function EditShiftModal({
             </div>
 
             {afternoonEnabled && (
-              <div className="mt-3 flex items-center gap-2">
+              <div className="mt-2.5 flex items-center gap-2.5">
                 <input
                   type="time"
                   value={afternoonStart}
                   onChange={(e) => setAfternoonStart(e.target.value)}
-                  className="w-full rounded-xl border border-zinc-200 bg-white px-3 py-2 text-center text-sm font-bold tabular-nums text-zinc-900 outline-none focus:border-orange-500"
+                  className="w-full rounded-xl border border-zinc-200/80 bg-zinc-50/80 px-3 py-2 text-center text-sm font-bold tabular-nums text-zinc-900 outline-none transition focus:border-orange-500 focus:bg-white"
                 />
                 <span className="text-xs font-bold text-zinc-400">to</span>
                 <input
                   type="time"
                   value={afternoonEnd}
                   onChange={(e) => setAfternoonEnd(e.target.value)}
-                  className="w-full rounded-xl border border-zinc-200 bg-white px-3 py-2 text-center text-sm font-bold tabular-nums text-zinc-900 outline-none focus:border-orange-500"
+                  className="w-full rounded-xl border border-zinc-200/80 bg-zinc-50/80 px-3 py-2 text-center text-sm font-bold tabular-nums text-zinc-900 outline-none transition focus:border-orange-500 focus:bg-white"
                 />
               </div>
             )}
           </div>
 
-          {/* Notes */}
-          <div className="px-4 py-3">
+          {/* Dedicated Task Note Card */}
+          <div className="glass-subcard rounded-2xl border border-zinc-200/80 bg-zinc-50/70 p-3.5 transition-colors focus-within:border-orange-500/60 focus-within:bg-white">
+            <label
+              htmlFor="editTaskNote"
+              className="mb-1 block text-[10px] font-extrabold uppercase tracking-wider text-zinc-400"
+            >
+              Task Note
+            </label>
             <input
+              id="editTaskNote"
               type="text"
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              placeholder="Task note (optional)"
-              className="w-full bg-transparent text-xs font-semibold text-zinc-800 placeholder:text-zinc-400 focus:outline-none"
+              placeholder="Optional, e.g., Built API endpoints"
+              className="w-full bg-transparent text-xs font-semibold text-zinc-900 placeholder:text-zinc-400 focus:outline-none"
             />
           </div>
         </div>
 
-        <div className="mt-5 flex items-center justify-between gap-3">
+        {/* Footer */}
+        <div className="mt-6 flex items-center justify-between gap-3">
           <div>
             <p className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
               Updated Total
@@ -230,20 +275,21 @@ export default function EditShiftModal({
             <button
               type="button"
               onClick={onClose}
-              className="rounded-full border border-zinc-200 bg-white px-4 py-2.5 text-xs font-bold text-zinc-600 transition hover:bg-zinc-50 hover:text-zinc-950"
+              className="rounded-full border border-zinc-200 bg-white px-4 py-2.5 text-xs font-bold text-zinc-600 transition hover:bg-zinc-50 hover:text-zinc-950 active:scale-95"
             >
               Cancel
             </button>
             <button
               type="submit"
-              disabled={updatedMinutes <= 0}
-              className="rounded-full bg-orange-500 px-5 py-2.5 text-xs font-extrabold text-white shadow-sm shadow-orange-500/25 transition hover:bg-orange-600 disabled:opacity-40"
+              disabled={updatedMinutes <= 0 || !date}
+              className="rounded-full bg-orange-500 px-5 py-2.5 text-xs font-extrabold text-white shadow-sm shadow-orange-500/25 transition hover:bg-orange-600 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
             >
               Save Changes
             </button>
           </div>
         </div>
       </form>
-    </div>
+    </div>,
+    document.body
   );
 }

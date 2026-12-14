@@ -90,6 +90,11 @@ export default function DashboardPage() {
     setLogs((prev) => prev.filter((item) => item.id !== id));
   };
 
+  const handleBulkDeleteLogs = (ids: string[]) => {
+    const idSet = new Set(ids);
+    setLogs((prev) => prev.filter((item) => !idSet.has(item.id)));
+  };
+
   const handleExportCsv = () => {
     if (logs.length === 0) {
       showToast('No shifts to export yet.');
@@ -203,7 +208,7 @@ export default function DashboardPage() {
           />
 
           <Link
-            href="/"
+            href="/?edit=true"
             className="rounded-full bg-zinc-950 px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-zinc-800"
           >
             Edit Setup
@@ -255,6 +260,7 @@ export default function DashboardPage() {
             logs={logs}
             onUpdateLog={handleUpdateLog}
             onDeleteLog={handleDeleteLog}
+            onBulkDeleteLogs={handleBulkDeleteLogs}
           />
         </div>
       </div>

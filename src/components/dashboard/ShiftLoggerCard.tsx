@@ -84,13 +84,13 @@ export default function ShiftLoggerCard({
   return (
     <form
       onSubmit={handleSubmit}
-      className="flex h-full flex-col justify-between rounded-[2rem] border border-zinc-200/90 bg-white p-6 shadow-[0_12px_40px_-12px_rgba(0,0,0,0.06)] sm:p-7"
+      className="glass-card flex h-full flex-col justify-between rounded-[2rem] p-6 sm:p-7"
     >
       <div>
         {/* Header Row */}
-        <div className="mb-4 flex items-center justify-between">
+        <div className="mb-6 flex items-center justify-between">
           <div>
-            <p className="text-[11px] font-extrabold uppercase tracking-widest text-orange-500">
+            <p className="text-[11px] font-extrabold tracking-widest text-orange-500">
               Daily Shift Entry
             </p>
             <h2 className="text-lg font-extrabold text-zinc-950">
@@ -101,16 +101,16 @@ export default function ShiftLoggerCard({
           <button
             type="button"
             onClick={handleResetPreset}
-            className="rounded-full bg-zinc-100 px-3 py-1.5 text-xs font-bold text-zinc-600 transition hover:bg-zinc-200/80 hover:text-zinc-950 active:scale-95"
+            className="rounded-full bg-white/75 px-3 py-1.5 text-xs font-bold text-zinc-600 ring-1 ring-zinc-200/80 transition hover:bg-white hover:text-zinc-950 active:scale-95"
           >
             Reset Preset
           </button>
         </div>
 
-        {/* iOS Grouped Settings Container */}
-        <div className="divide-y divide-zinc-200/80 overflow-hidden rounded-2xl border border-zinc-200/80 bg-zinc-50/70">
+        {/* Borderless Spaced Form Controls */}
+        <div className="space-y-5">
           {/* Date Row */}
-          <div className="flex items-center justify-between px-4 py-3">
+          <div className="flex items-center justify-between gap-4">
             <label
               htmlFor="logDate"
               className="text-sm font-bold text-zinc-800"
@@ -123,12 +123,12 @@ export default function ShiftLoggerCard({
               required
               value={selectedDate}
               onChange={(e) => onDateChange(e.target.value)}
-              className="rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-xs font-bold tabular-nums text-zinc-900 outline-none transition focus:border-orange-500"
+              className="rounded-xl border border-zinc-200/80 bg-white/75 px-3.5 py-2 text-xs font-bold tabular-nums text-zinc-900 outline-none transition focus:border-orange-500 focus:bg-white"
             />
           </div>
 
-          {/* Morning Shift Row */}
-          <div className="px-4 py-3.5">
+          {/* Morning Shift */}
+          <div>
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm font-bold text-zinc-900">Morning Shift</p>
@@ -137,14 +137,13 @@ export default function ShiftLoggerCard({
                 </p>
               </div>
 
-              {/* iOS Pill Switch */}
               <button
                 type="button"
                 role="switch"
                 aria-checked={morningEnabled}
                 onClick={() => setMorningEnabled(!morningEnabled)}
                 className={`relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ${
-                  morningEnabled ? 'bg-orange-500' : 'bg-zinc-300'
+                  morningEnabled ? 'bg-orange-500' : 'bg-zinc-300/80'
                 }`}
               >
                 <span
@@ -156,26 +155,26 @@ export default function ShiftLoggerCard({
             </div>
 
             {morningEnabled && (
-              <div className="mt-3 flex items-center gap-2">
+              <div className="mt-2.5 flex items-center gap-2.5">
                 <input
                   type="time"
                   value={morningStart}
                   onChange={(e) => setMorningStart(e.target.value)}
-                  className="w-full rounded-xl border border-zinc-200 bg-white px-3 py-2 text-center text-sm font-bold tabular-nums text-zinc-900 outline-none transition focus:border-orange-500"
+                  className="w-full rounded-xl border border-zinc-200/80 bg-white/75 px-3 py-2 text-center text-sm font-bold tabular-nums text-zinc-900 outline-none transition focus:border-orange-500 focus:bg-white"
                 />
                 <span className="text-xs font-bold text-zinc-400">to</span>
                 <input
                   type="time"
                   value={morningEnd}
                   onChange={(e) => setMorningEnd(e.target.value)}
-                  className="w-full rounded-xl border border-zinc-200 bg-white px-3 py-2 text-center text-sm font-bold tabular-nums text-zinc-900 outline-none transition focus:border-orange-500"
+                  className="w-full rounded-xl border border-zinc-200/80 bg-white/75 px-3 py-2 text-center text-sm font-bold tabular-nums text-zinc-900 outline-none transition focus:border-orange-500 focus:bg-white"
                 />
               </div>
             )}
           </div>
 
-          {/* Afternoon Shift Row */}
-          <div className="px-4 py-3.5">
+          {/* Afternoon Shift */}
+          <div>
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm font-bold text-zinc-900">
@@ -186,14 +185,13 @@ export default function ShiftLoggerCard({
                 </p>
               </div>
 
-              {/* iOS Pill Switch */}
               <button
                 type="button"
                 role="switch"
                 aria-checked={afternoonEnabled}
                 onClick={() => setAfternoonEnabled(!afternoonEnabled)}
                 className={`relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ${
-                  afternoonEnabled ? 'bg-orange-500' : 'bg-zinc-300'
+                  afternoonEnabled ? 'bg-orange-500' : 'bg-zinc-300/80'
                 }`}
               >
                 <span
@@ -205,41 +203,48 @@ export default function ShiftLoggerCard({
             </div>
 
             {afternoonEnabled && (
-              <div className="mt-3 flex items-center gap-2">
+              <div className="mt-2.5 flex items-center gap-2.5">
                 <input
                   type="time"
                   value={afternoonStart}
                   onChange={(e) => setAfternoonStart(e.target.value)}
-                  className="w-full rounded-xl border border-zinc-200 bg-white px-3 py-2 text-center text-sm font-bold tabular-nums text-zinc-900 outline-none transition focus:border-orange-500"
+                  className="w-full rounded-xl border border-zinc-200/80 bg-white/75 px-3 py-2 text-center text-sm font-bold tabular-nums text-zinc-900 outline-none transition focus:border-orange-500 focus:bg-white"
                 />
                 <span className="text-xs font-bold text-zinc-400">to</span>
                 <input
                   type="time"
                   value={afternoonEnd}
                   onChange={(e) => setAfternoonEnd(e.target.value)}
-                  className="w-full rounded-xl border border-zinc-200 bg-white px-3 py-2 text-center text-sm font-bold tabular-nums text-zinc-900 outline-none transition focus:border-orange-500"
+                  className="w-full rounded-xl border border-zinc-200/80 bg-white/75 px-3 py-2 text-center text-sm font-bold tabular-nums text-zinc-900 outline-none transition focus:border-orange-500 focus:bg-white"
                 />
               </div>
             )}
           </div>
 
-          {/* Optional Accomplishment Note */}
-          <div className="px-4 py-3">
+          {/* Dedicated Task Note Card */}
+          <div className="glass-subcard rounded-2xl border border-zinc-200/80 bg-white/60 p-3.5 transition-colors focus-within:border-orange-500/60 focus-within:bg-white/85">
+            <label
+              htmlFor="taskNote"
+              className="mb-1 block text-[10px] font-extrabold tracking-wider text-zinc-400"
+            >
+              Task Note
+            </label>
             <input
+              id="taskNote"
               type="text"
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              placeholder="Task note (optional, e.g., Built API endpoints)"
-              className="w-full bg-transparent text-xs font-semibold text-zinc-800 placeholder:text-zinc-400 focus:outline-none"
+              placeholder="Optional, e.g., Built API endpoints"
+              className="w-full bg-transparent text-xs font-semibold text-zinc-900 placeholder:text-zinc-400 focus:outline-none"
             />
           </div>
         </div>
       </div>
 
       {/* Live Shift Total + Action Button */}
-      <div className="mt-5 flex items-center justify-between gap-4">
+      <div className="mt-6 flex items-center justify-between gap-4">
         <div>
-          <p className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">
+          <p className="text-[11px] font-bold tracking-wider text-zinc-400">
             Session Total
           </p>
           <p className="text-lg font-black tabular-nums text-zinc-950">
