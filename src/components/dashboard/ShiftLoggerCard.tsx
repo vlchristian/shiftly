@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { ShiftSchedule, TimeLogEntry } from '@/types/ojt';
 import {
   calculateShiftMinutes,
@@ -35,6 +35,8 @@ export default function ShiftLoggerCard({
 
   const [notes, setNotes] = useState('');
   const [justLogged, setJustLogged] = useState(false);
+  const [isLogging, setIsLogging] = useState(false);
+  const loggingRef = useRef(false);
 
   const shiftMinutes = calculateShiftMinutes({
     morningEnabled,
@@ -60,7 +62,7 @@ export default function ShiftLoggerCard({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (shiftMinutes <= 0 || !selectedDate) return;
+    if (loggingRef.current || shiftMinutes <= 0 || !selectedDate) return;
 
     const newEntry: TimeLogEntry = {
       id: crypto.randomUUID(),
@@ -75,10 +77,19 @@ export default function ShiftLoggerCard({
       notes: notes.trim() || undefined,
     };
 
-    onAddLog(newEntry);
-    setNotes('');
-    setJustLogged(true);
-    setTimeout(() => setJustLogged(false), 1800);
+    loggingRef.current = true;
+    setIsLogging(true);
+
+    // Keep the button disabled long enough for the spinner to paint
+    // and to absorb a second click before the log is committed.
+    window.setTimeout(() => {
+      onAddLog(newEntry);
+      setNotes('');
+      setIsLogging(false);
+      setJustLogged(true);
+      loggingRef.current = false;
+      window.setTimeout(() => setJustLogged(false), 1800);
+    }, 600);
   };
 
   return (
@@ -257,14 +268,45 @@ export default function ShiftLoggerCard({
 
         <button
           type="submit"
-          disabled={shiftMinutes <= 0 || !selectedDate}
-          className={`rounded-full px-6 py-3.5 text-sm font-extrabold text-white shadow-md transition-all duration-200 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 ${
-            justLogged
-              ? 'bg-zinc-950 shadow-zinc-950/20'
-              : 'bg-orange-500 shadow-orange-500/25 hover:bg-orange-600'
+          disabled={shiftMinutes <= 0 || !selectedDate || isLogging}
+          aria-busy={isLogging}
+          className={`inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-extrabold text-white shadow-md transition-all duration-200 active:scale-95 disabled:cursor-not-allowed ${
+            isLogging
+              ? 'cursor-wait bg-orange-500 opacity-80 shadow-orange-500/25'
+              : justLogged
+                ? 'bg-zinc-950 opacity-90 shadow-zinc-950/20'
+                : 'bg-orange-500 shadow-orange-500/25 hover:bg-orange-600 disabled:opacity-40'
           }`}
         >
-          {justLogged ? '✓ Logged!' : 'Log Shift'}
+          {isLogging ? (
+            <>
+              <svg
+                className="h-4 w-4 animate-spin"
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+              >
+                <circle
+                  className="opacity-25"
+                  cx="12"
+                  cy="12"
+                  r="10"
+                  stroke="currentColor"
+                  strokeWidth="3"
+                />
+                <path
+                  className="opacity-90"
+                  fill="currentColor"
+                  d="M12 2a10 10 0 0 1 10 10h-3a7 7 0 0 0-7-7V2z"
+                />
+              </svg>
+              Logging...
+            </>
+          ) : justLogged ? (
+            '✓ Logged!'
+          ) : (
+            'Log Shift'
+          )}
         </button>
       </div>
     </form>
